@@ -110,4 +110,4 @@ v0.2: 자동 검사 17개 통과. 보상 중복 방지·저장 실패 재시도�
 
 웹 공유용 Open Graph·Twitter 메타태그와 이 README의 배너를 연결했습니다. **[공개 게임 주소](https://daguggii-code.github.io/orbit-math/)**에 맞춰 이미지 절대주소·canonical·og:url을 적용했습니다. 게임 HTML과 공유 이미지의 외부 HTTP 200 응답도 확인했습니다. 이미지와 사용법은 [오픈그래프 이미지 안내](assets/social/README.md)에 있습니다. 배포 주소를 바꿀 때는 `npm run share:configure -- https://새배포주소/`로 갱신합니다.
 
-GitHub 저장소 링크 자체의 미리보기는 별도 설정입니다. 저장소 Settings → General → Social preview에 `assets/social/github-social.jpg`를 사용합니다. 웹 공유 이미지는 1200×630, GitHub 공유 이미지는 1280×640입니다.
+GitHub 저장소 링크 자체의 미리보기도 Settings → General → Social preview에 `assets/social/github-social.jpg`로 적용했습니다. 웹 공유 이미지는 1200×630, GitHub 공유 이미지는 1280×640입니다. 로그인하지 않은 외부 요청에서 게임 메타태그·웹 이미지와 GitHub 사용자 지정 공유 이미지가 정상 응답하는 것을 확인했습니다. `node scripts/check-sharing.mjs`로 다시 확인할 수 있습니다.

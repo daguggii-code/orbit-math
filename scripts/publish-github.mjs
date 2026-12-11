@@ -46,7 +46,7 @@ let updated=html.replace(/(<meta (?:property="og:image"|name="twitter:image") co
 updated=updated.replace(/\n\s*<meta property="og:url"[^>]*>/g,'').replace(/\n\s*<link rel="canonical"[^>]*>/g,'');
 updated=updated.replace('  <!-- social-preview:end -->',`  <meta property="og:url" content="${publicURL}">\n  <link rel="canonical" href="${publicURL}">\n  <!-- social-preview:end -->`);await writeFile(htmlPath,updated);
 await run(['add','index.html','styles.css','favicon.svg','package.json','server.mjs','src','assets','scripts','tests','qa','README.md','PRD.md','LEARNING_DESIGN.md','DEVELOPMENT_STATUS.md','.gitignore','.nojekyll']);
-const changes=await run(['diff','--cached','--name-only']);if(changes)await run(['commit','-m','Publish Orbit Math game and social preview assets']);
+const changes=await run(['diff','--cached','--name-only']);if(changes)await run(['commit','-m','Connect public game and GitHub social previews']);
 const remote=await command(['remote','get-url','origin']);
 const expected=`https://github.com/${owner}/${repo}.git`;
 if(remote.code!==0)await run(['remote','add','origin',expected]);else if(remote.stdout.trim()!==expected)throw Error('기존 origin 주소가 달라 자동으로 바꾸지 않았습니다.');

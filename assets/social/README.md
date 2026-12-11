@@ -32,5 +32,6 @@ npm run share:configure -- https://daguggii-code.github.io/orbit-math/
 - README에는 `github-social.jpg`를 연결했다. README와 이미지 폴더를 함께 올리면 저장소 첫 화면에 배너가 표시된다.
 - **GitHub 저장소 URL 자체를 공유할 때**의 미리보기는 웹앱의 메타태그와 별개다. 저장소 **Settings → General → Social preview → Edit → Upload an image**에서 `github-social.jpg`를 한 번 지정해야 한다.
 - 대상 저장소는 https://github.com/daguggii-code/orbit-math 이다. README 배너와 저장소 링크의 Social preview는 별개다.
+- 2026-12-11에 GitHub Social preview에도 제작 이미지를 적용했다. 로그인하지 않은 외부 요청에서 저장소 `og:image`가 사용자 지정 `repository-images.githubusercontent.com` 이미지로 연결되고 정상 응답하는 것을 확인했다.
 
 GitHub의 권장 크기·용량 및 설정 방법은 [공식 Social preview 안내](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/customizing-your-repositorys-social-media-preview)를 따른다. 메타태그 구조는 [Open Graph protocol](https://ogp.me/)을 따른다.
