@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+.publish-state.json
+qa/.sharing-check-*/
+Thumbs.db
+.DS_Store
