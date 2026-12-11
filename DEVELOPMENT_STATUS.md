@@ -41,5 +41,6 @@
 - 내장 image_gen으로 게임 분위기의 공유 이미지를 제작했다. 웹용 assets/social/og-image.jpg(1200×630)와 GitHub용 assets/social/github-social.jpg(1280×640)를 저장했다. 두 파일 모두 1MB 미만이며 원본 생성 프롬프트·적용법은 assets/social/README.md에 기록한다.
 - index.html에 정적 Open Graph·Twitter 큰 카드 메타태그를 넣고 README 배너를 연결했다. 서버의 JPG·PNG 응답을 지원하고 두 JPEG의 실제 HTTP 200·image/jpeg·바이트 일치를 확인했다.
 - 공개 주소 적용 명령 npm run share:configure -- <공개배포주소>를 추가했다. GitHub Pages 하위 경로 유지·반복 적용 시 중복 태그 방지·잘못된 주소 거부를 임시 복사본에서 검사했다.
-- 공개 배포 주소·GitHub 저장소 주소는 아직 제공받지 못했다. 현재 이미지 경로는 상대 경로이며 실제 외부 공유 카드 검증, 절대주소 적용·배포, GitHub 저장소 Social preview 업로드는 대기 상태다. README 배너 연결만으로 GitHub 저장소 URL의 Social preview가 바뀌는 것은 아니다.
-- 요청에 따라 Chrome에 GitHub 로그인 주소를 열었으며 메인 페이지로 이동하는 것을 확인했다. 계정·로그인·저장소 생성 자체는 대신 수행하지 않았다.
+- GitHub 공개 저장소 https://github.com/daguggii-code/orbit-math 를 생성하고 게임 코드·이미지를 업로드했다. 공개 게임은 https://daguggii-code.github.io/orbit-math/ 이며 GitHub Pages 배포 후 게임 HTML과 오픈그래프 이미지 HTTP 200 응답을 확인했다. 이미지 절대주소·og:url·canonical은 공개 게임 주소에 맞췄다.
+- README 배너와 게임 바로가기 링크를 연결했다. GitHub 저장소 Social preview는 별도 설정으로 진행한다. 파일 선택 대화상자에서 자동 입력 도구의 대상 창 검사가 차단되어 마지막 파일 선택을 사용자에게 요청했다. 완료 확인 전에는 저장소 미리보기 설정까지 끝났다고 표시하지 않는다.
+- GitHub 로그인과 Git Credential Manager 연결 인증은 사용자가 직접 완료했다. 인증 값은 파일이나 로그에 기록하지 않고 Git의 표준 자격증명 도우미를 통해 처리했다. 저장소 생성·Git 업로드·Pages 설정은 API 및 Git으로 진행했다.

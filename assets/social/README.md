@@ -15,12 +15,12 @@ Use case: ads-marketing. Create the final social-sharing Open Graph cover image 
 
 ## 웹페이지 링크 공유
 
-`index.html`에 Open Graph와 `summary_large_image` 메타태그를 정적으로 넣었다. 현재 공개 주소를 받지 못해 이미지 경로는 프로젝트 상대 경로이며 `og:url`·canonical은 아직 확정하지 않았다. JavaScript 실행에 기대지 않는다.
+`index.html`에 Open Graph와 `summary_large_image` 메타태그를 정적으로 넣었다. 공개 게임 주소는 https://daguggii-code.github.io/orbit-math/ 이며 이미지 절대주소·`og:url`·canonical을 이 주소에 맞췄다. JavaScript 실행에 기대지 않는다.
 
-공개 배포 주소가 생기면 프로젝트 루트에서 실행한다.
+나중에 공개 배포 주소를 변경하면 프로젝트 루트에서 새 주소로 실행한다.
 
 ```powershell
-npm run share:configure -- https://사용자명.github.io/저장소명/
+npm run share:configure -- https://daguggii-code.github.io/orbit-math/
 ```
 
 이 명령은 `index.html`의 `og:image`·`twitter:image`를 실제 배포 경로를 포함한 절대주소로 바꾸고 `og:url`·canonical을 추가한다. 같은 주소로 반복 실행해도 태그를 중복 추가하지 않는다. 바뀐 `index.html`과 이미지 파일을 함께 배포한다. GitHub Pages의 프로젝트 하위 경로를 유지한다.
@@ -31,6 +31,6 @@ npm run share:configure -- https://사용자명.github.io/저장소명/
 
 - README에는 `github-social.jpg`를 연결했다. README와 이미지 폴더를 함께 올리면 저장소 첫 화면에 배너가 표시된다.
 - **GitHub 저장소 URL 자체를 공유할 때**의 미리보기는 웹앱의 메타태그와 별개다. 저장소 **Settings → General → Social preview → Edit → Upload an image**에서 `github-social.jpg`를 한 번 지정해야 한다.
-- 현재 저장소 주소를 받지 못해 GitHub 설정 업로드는 아직 하지 않았다. 파일이 준비됐다는 의미이며 외부 설정까지 완료됐다는 의미는 아니다.
+- 대상 저장소는 https://github.com/daguggii-code/orbit-math 이다. README 배너와 저장소 링크의 Social preview는 별개다.
 
 GitHub의 권장 크기·용량 및 설정 방법은 [공식 Social preview 안내](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/customizing-your-repositorys-social-media-preview)를 따른다. 메타태그 구조는 [Open Graph protocol](https://ogp.me/)을 따른다.

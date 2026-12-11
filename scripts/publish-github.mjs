@@ -19,7 +19,7 @@ const fields=Object.fromEntries(credential.stdout.trim().split('\n').map(line=>{
 if(credential.code!==0||!fields.password){console.log('GitHub Git 연결 인증이 필요합니다. --publish 실행 시 표시되는 인증 창은 사용자가 직접 완료해야 합니다.');process.exit(20);}
 const token=fields.password;
 async function api(path,method='GET',body) {
-  const r=await fetch(`https://api.github.com${path}`,{method,headers:{Accept:'application/vnd.github+json',Authorization:`Bearer ${token}`,'X-GitHub-Api-Version':'2022-11-28','User-Agent':'orbit-math-publisher',...(body?{'Content-Type':'application/json'}:{})},body:body?JSON.stringify(body):undefined});
+  const r=await fetch(`https://api.github.com${path}`,{method,headers:{Accept:'application/vnd.github+json',Authorization:`Bearer ${token}`,'X-GitHub-Api-Version':'2026-03-10','User-Agent':'orbit-math-publisher',...(body?{'Content-Type':'application/json'}:{})},body:body?JSON.stringify(body):undefined});
   const data=r.status===204?null:await r.json();return {status:r.status,data};
 }
 const identity=await api('/user');
@@ -38,6 +38,8 @@ const run=async args=>{const r=await command(args);if(r.code!==0)throw Error(`Gi
 await run(['config','user.name',owner]);await run(['config','user.email',`${identity.data.id}+${owner}@users.noreply.github.com`]);
 await run(['branch','-M','main']);
 const publicURL=`https://${owner}.github.io/${repo}/`;
+const info=await api(`/repos/${owner}/${repo}`,'PATCH',{homepage:publicURL});
+if(info.status!==200)throw Error(`저장소 게임 주소 연결 실패 (HTTP ${info.status}).`);
 const htmlPath=new URL('../index.html',import.meta.url),html=await readFile(htmlPath,'utf8');
 const imageURL=new URL('assets/social/og-image.jpg',publicURL).href;
 let updated=html.replace(/(<meta (?:property="og:image"|name="twitter:image") content=")[^"]*(")/g,(_,a,b)=>a+imageURL+b);

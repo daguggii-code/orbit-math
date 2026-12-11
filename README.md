@@ -1,6 +1,8 @@
 # 궤도 탐험대
 
-![궤도 탐험대 — 분수와 소수로 떠나는 수학 탐사](assets/social/github-social.jpg)
+[![궤도 탐험대 — 분수와 소수로 떠나는 수학 탐사](assets/social/github-social.jpg)](https://daguggii-code.github.io/orbit-math/)
+
+**[게임 바로 시작하기](https://daguggii-code.github.io/orbit-math/)**
 
 분수·소수 우주 탐사 웹앱의 순차 개발 프로젝트입니다. 현재 v0.5이며, 외부 패키지·폰트·이미지 요청 없이 실행합니다.
 
@@ -106,6 +108,6 @@ v0.2: 자동 검사 17개 통과. 보상 중복 방지·저장 실패 재시도�
 
 ## 링크 공유 이미지
 
-웹 공유용 Open Graph·Twitter 메타태그와 이 README의 배너를 연결했습니다. 이미지와 사용법은 [오픈그래프 이미지 안내](assets/social/README.md)에 있습니다. 공개 주소가 생기면 `npm run share:configure -- https://실제배포주소/`로 절대주소를 적용한 뒤 배포하세요. 현재 로컬 주소만으로는 외부 미리보기를 확인할 수 없습니다.
+웹 공유용 Open Graph·Twitter 메타태그와 이 README의 배너를 연결했습니다. **[공개 게임 주소](https://daguggii-code.github.io/orbit-math/)**에 맞춰 이미지 절대주소·canonical·og:url을 적용했습니다. 게임 HTML과 공유 이미지의 외부 HTTP 200 응답도 확인했습니다. 이미지와 사용법은 [오픈그래프 이미지 안내](assets/social/README.md)에 있습니다. 배포 주소를 바꿀 때는 `npm run share:configure -- https://새배포주소/`로 갱신합니다.
 
-GitHub 저장소 링크 자체의 미리보기는 별도 설정입니다. 저장소 Settings → General → Social preview에 `assets/social/github-social.jpg`를 업로드해야 합니다. 현재는 저장소 주소가 없어 외부 GitHub 설정까지 적용한 상태는 아닙니다.
+GitHub 저장소 링크 자체의 미리보기는 별도 설정입니다. 저장소 Settings → General → Social preview에 `assets/social/github-social.jpg`를 사용합니다. 웹 공유 이미지는 1200×630, GitHub 공유 이미지는 1280×640입니다.
