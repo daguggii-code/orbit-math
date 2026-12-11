@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 const root=fileURLToPath(new URL('../',import.meta.url));
 const owner='daguggii-code',repo='orbit-math';
 const publish=process.argv.includes('--publish');
-const gitArgs=['-c',`safe.directory=${root.replaceAll('\\','/').replace(/\/$/,'')}`];
+const gitArgs=['-c',`safe.directory=${root.replaceAll('\\','/').replace(/\/$/,'')}`,'-c','credential.useHttpPath=false'];
 function command(args,{input='',interactive=false,quiet=false}={}) {
   return new Promise((resolve,reject)=>{
     const child=spawn('git',[...gitArgs,...args],{cwd:root,env:{...process.env,GCM_INTERACTIVE:interactive?'Auto':'Never',GIT_TERMINAL_PROMPT:'0'},windowsHide:true,stdio:['pipe','pipe','pipe']});
@@ -25,6 +25,8 @@ async function api(path,method='GET',body) {
 const identity=await api('/user');
 if(identity.status!==200||identity.data.login.toLowerCase()!==owner.toLowerCase())throw Error('로그인된 Git 계정이 대상 GitHub 계정과 일치하지 않습니다.');
 console.log('GitHub Git 인증 확인:',identity.data.login);
+const stored=await command(['credential','approve'],{input:`protocol=https\nhost=github.com\nusername=${owner}\npassword=${token}\n\n`,quiet:true});
+if(stored.code!==0)throw Error('GitHub 연결 정보를 Git Credential Manager에 저장하지 못했습니다.');
 if(!publish)process.exit(0);
 
 let target=await api(`/repos/${owner}/${repo}`);
